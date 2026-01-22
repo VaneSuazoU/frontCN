@@ -1,0 +1,98 @@
+<section class="page">
+  <header class="page__header">
+    <h2>Horarios y rutas</h2>
+    <p>Gestión de trips con horarios de salida y llegada.</p>
+  </header>
+
+  <section class="form-card">
+    <h3>Crear horario</h3>
+    <p class="sub" *ngIf="loading">Cargando...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <form [formGroup]="scheduleForm" (ngSubmit)="submitSchedule()" class="form-grid">
+      <div class="form-field">
+        <label for="linea">Línea</label>
+        <input id="linea" type="text" placeholder="L1" formControlName="linea" />
+        <span class="error" *ngIf="scheduleForm.get('linea')?.touched && scheduleForm.get('linea')?.errors?.['required']">
+          La línea es obligatoria.
+        </span>
+        <span class="error" *ngIf="scheduleForm.get('linea')?.touched && scheduleForm.get('linea')?.errors?.['pattern']">
+          Formato esperado: L1, L2...
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="origen">Origen</label>
+        <input id="origen" type="text" placeholder="Terminal Norte" formControlName="origen" />
+        <span class="error" *ngIf="scheduleForm.get('origen')?.touched && scheduleForm.get('origen')?.errors?.['required']">
+          El origen es obligatorio.
+        </span>
+        <span class="error" *ngIf="scheduleForm.get('origen')?.touched && scheduleForm.get('origen')?.errors?.['minlength']">
+          Mínimo 3 caracteres.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="destino">Destino</label>
+        <input id="destino" type="text" placeholder="Centro" formControlName="destino" />
+        <span class="error" *ngIf="scheduleForm.get('destino')?.touched && scheduleForm.get('destino')?.errors?.['required']">
+          El destino es obligatorio.
+        </span>
+        <span class="error" *ngIf="scheduleForm.get('destino')?.touched && scheduleForm.get('destino')?.errors?.['minlength']">
+          Mínimo 3 caracteres.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="salida">Salida</label>
+        <input id="salida" type="time" formControlName="salida" />
+        <span class="error" *ngIf="scheduleForm.get('salida')?.touched && scheduleForm.get('salida')?.errors?.['required']">
+          La salida es obligatoria.
+        </span>
+        <span class="error" *ngIf="scheduleForm.get('salida')?.touched && scheduleForm.get('salida')?.errors?.['pattern']">
+          Formato horario inválido (HH:MM).
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="llegada">Llegada</label>
+        <input id="llegada" type="time" formControlName="llegada" />
+        <span class="error" *ngIf="scheduleForm.get('llegada')?.touched && scheduleForm.get('llegada')?.errors?.['required']">
+          La llegada es obligatoria.
+        </span>
+        <span class="error" *ngIf="scheduleForm.get('llegada')?.touched && scheduleForm.get('llegada')?.errors?.['pattern']">
+          Formato horario inválido (HH:MM).
+        </span>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" [disabled]="scheduleForm.invalid">Guardar</button>
+        <button class="btn-secondary" type="button" (click)="scheduleForm.reset()">Limpiar</button>
+      </div>
+    </form>
+  </section>
+
+  <table class="table" *ngIf="trips.length; else emptyList">
+    <thead>
+      <tr>
+        <th>Línea</th>
+        <th>Origen</th>
+        <th>Destino</th>
+        <th>Salida</th>
+        <th>Llegada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of trips">
+        <td>{{ t.linea }}</td>
+        <td>{{ t.origen }}</td>
+        <td>{{ t.destino }}</td>
+        <td>{{ t.salida }}</td>
+        <td>{{ t.llegada }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyList>
+    <p>No hay horarios registrados.</p>
+  </ng-template>
+</section>

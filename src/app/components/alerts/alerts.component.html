@@ -1,0 +1,23 @@
+<section class="page">
+  <header class="page__header">
+    <h2>Alertas</h2>
+    <p>Feed de alertas operacionales y de tráfico.</p>
+  </header>
+
+  <p class="sub" *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <ul class="alerts" *ngIf="alertas.length; else emptyAlerts">
+    <li *ngFor="let a of alertas">
+      <div class="badge">{{ a.tipo }}</div>
+      <div>
+        <strong>{{ a.severidad | titlecase }}</strong> · {{ a.mensaje }}
+        <span class="time">{{ a.timestamp }}</span>
+      </div>
+    </li>
+  </ul>
+
+  <ng-template #emptyAlerts>
+    <p>No hay alertas registradas.</p>
+  </ng-template>
+</section>

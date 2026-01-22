@@ -1,0 +1,22 @@
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">RV</div>
+    <div>
+      <div class="brand__name">RutaViva</div>
+      <div class="brand__tag">Monitoreo inteligente de flota</div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Principal">
+    <a *ngFor="let item of nav" [routerLink]="item.path" routerLinkActive="active">{{ item.label }}</a>
+  </nav>
+
+  <div class="auth">
+    <div class="status">
+      <span class="badge">En vivo</span>
+    </div>
+    <span *ngIf="auth.isLoggedIn()" class="user">{{ auth.getUserName() }}</span>
+    <button *ngIf="!auth.isLoggedIn()" (click)="login()">Ingresar</button>
+    <button *ngIf="auth.isLoggedIn()" (click)="logout()">Salir</button>
+  </div>
+</header>

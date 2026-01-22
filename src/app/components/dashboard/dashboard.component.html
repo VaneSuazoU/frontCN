@@ -1,0 +1,46 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <p class="eyebrow">RutaViva</p>
+      <h2>Dashboard en tiempo real</h2>
+      <p class="sub">Monitorea puntualidad, flota activa y eventos recientes.</p>
+    </div>
+  </header>
+
+  <p class="sub" *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <div class="kpi-grid">
+    <article class="kpi">
+      <p>On-time</p>
+      <h3>{{ kpi?.onTimePct ?? 0 }}%</h3>
+    </article>
+    <article class="kpi">
+      <p>Atrasos</p>
+      <h3>{{ kpi?.atrasos ?? 0 }}</h3>
+    </article>
+    <article class="kpi">
+      <p>Vehículos activos</p>
+      <h3>{{ kpi?.vehiculosActivos ?? 0 }}</h3>
+    </article>
+  </div>
+
+  <div class="layout">
+    <div class="panel map">
+      <h4>Mapa en vivo (placeholder)</h4>
+      <p>Integrar Leaflet/Mapbox con posiciones de vehículos.</p>
+    </div>
+    <div class="panel eventos">
+      <h4>Eventos recientes</h4>
+      <ul>
+        <li *ngFor="let e of eventos">
+          <div class="badge">{{ e.tipo }}</div>
+          <div>
+            <strong>{{ e.linea }}</strong> · {{ e.mensaje }}
+            <span class="time">{{ e.timestamp }}</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

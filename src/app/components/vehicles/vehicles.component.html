@@ -1,0 +1,99 @@
+<section class="page">
+  <header class="page__header">
+    <h2>Vehículos</h2>
+    <p>Monitorea estado, ocupación y último ping de cada unidad.</p>
+  </header>
+
+  <section class="form-card">
+    <h3>Registrar vehículo</h3>
+    <p class="sub" *ngIf="loading">Cargando...</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <form [formGroup]="vehicleForm" (ngSubmit)="submitVehicle()" class="form-grid">
+      <div class="form-field">
+        <label for="code">Código</label>
+        <input id="code" type="text" placeholder="BUS-123" formControlName="code" />
+        <span class="error" *ngIf="vehicleForm.get('code')?.touched && vehicleForm.get('code')?.errors?.['required']">
+          El código es obligatorio.
+        </span>
+        <span class="error" *ngIf="vehicleForm.get('code')?.touched && vehicleForm.get('code')?.errors?.['pattern']">
+          Formato esperado: BUS-123.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="linea">Línea</label>
+        <input id="linea" type="text" placeholder="L1" formControlName="linea" />
+        <span class="error" *ngIf="vehicleForm.get('linea')?.touched && vehicleForm.get('linea')?.errors?.['required']">
+          La línea es obligatoria.
+        </span>
+        <span class="error" *ngIf="vehicleForm.get('linea')?.touched && vehicleForm.get('linea')?.errors?.['pattern']">
+          Formato esperado: L1, L2...
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="estado">Estado</label>
+        <select id="estado" formControlName="estado">
+          <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+        </select>
+        <span class="error" *ngIf="vehicleForm.get('estado')?.touched && vehicleForm.get('estado')?.errors?.['required']">
+          Selecciona un estado.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="ocupacion">Ocupación (%)</label>
+        <input id="ocupacion" type="number" min="0" max="100" formControlName="ocupacion" />
+        <span class="error" *ngIf="vehicleForm.get('ocupacion')?.touched && vehicleForm.get('ocupacion')?.errors?.['required']">
+          La ocupación es obligatoria.
+        </span>
+        <span class="error" *ngIf="vehicleForm.get('ocupacion')?.touched && (vehicleForm.get('ocupacion')?.errors?.['min'] || vehicleForm.get('ocupacion')?.errors?.['max'])">
+          Debe estar entre 0 y 100.
+        </span>
+      </div>
+
+      <div class="form-field">
+        <label for="ultimoPing">Último ping</label>
+        <input id="ultimoPing" type="time" formControlName="ultimoPing" />
+        <span class="error" *ngIf="vehicleForm.get('ultimoPing')?.touched && vehicleForm.get('ultimoPing')?.errors?.['required']">
+          El último ping es obligatorio.
+        </span>
+        <span class="error" *ngIf="vehicleForm.get('ultimoPing')?.touched && vehicleForm.get('ultimoPing')?.errors?.['pattern']">
+          Formato horario inválido (HH:MM).
+        </span>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" type="submit" [disabled]="vehicleForm.invalid">Guardar</button>
+        <button class="btn-secondary" type="button" (click)="vehicleForm.reset({ estado: 'OnTime', ocupacion: 0 })">
+          Limpiar
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <table class="table" *ngIf="vehiculos.length; else emptyList">
+    <thead>
+      <tr>
+        <th>Código</th>
+        <th>Línea</th>
+        <th>Estado</th>
+        <th>Ocupación</th>
+        <th>Último ping</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of vehiculos">
+        <td>{{ v.code }}</td>
+        <td>{{ v.linea }}</td>
+        <td>{{ v.estado }}</td>
+        <td>{{ v.ocupacion }}%</td>
+        <td>{{ v.ultimoPing }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #emptyList>
+    <p>No hay vehículos registrados.</p>
+  </ng-template>
+</section>

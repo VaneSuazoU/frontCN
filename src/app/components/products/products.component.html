@@ -1,0 +1,52 @@
+<section class="products">
+  <h2>Productos</h2>
+  <p class="sub" *ngIf="loading">Cargando...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+  <div class="grid">
+    <article class="card" *ngFor="let p of products">
+      <h3>{{ p.nombre }}</h3>
+      <p>Precio: $ {{ p.precio | number: '1.2-2' }}</p>
+      <button [disabled]="!auth.isLoggedIn()" (click)="add(p)">Agregar</button>
+    </article>
+  </div>
+
+  <h2>Carrito</h2>
+  <table *ngIf="cart.length; else empty">
+    <tr>
+      <th>Producto</th>
+      <th>Cant.</th>
+      <th>Subtotal</th>
+    </tr>
+    <tr *ngFor="let c of cart">
+      <td>{{ c.nombre }}</td>
+      <td>{{ c.cantidad }}</td>
+      <td>$ {{ (c.precio * c.cantidad) | number: '1.2-2' }}</td>
+    </tr>
+    <tr>
+      <td colspan="2"><strong>Total</strong></td>
+      <td><strong>$ {{ total() | number: '1.2-2' }}</strong></td>
+    </tr>
+  </table>
+  <ng-template #empty>
+    <p>Sin productos.</p>
+  </ng-template>
+
+  <div class="actions">
+    <button [disabled]="!auth.isLoggedIn() || !cart.length" (click)="finalizarLocal()">
+      Finalizar compra (local)
+    </button>
+    <button [disabled]="!cart.length" (click)="clear()">Limpiar</button>
+  </div>
+
+  <section *ngIf="resumen" class="resumen">
+    <h3>Resumen (BFF)</h3>
+    <ul>
+      <li *ngFor="let item of resumen.items">
+        {{ item.nombre }} x{{ item.cantidad }} - $ {{ item.subtotal | number: '1.2-2' }}
+      </li>
+    </ul>
+    <p><strong>Total:</strong> $ {{ resumen.total | number: '1.2-2' }}</p>
+  </section>
+
+  <p *ngIf="!auth.isLoggedIn()" class="note">Inicia sesión para agregar productos.</p>
+</section>
